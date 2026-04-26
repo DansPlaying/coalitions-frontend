@@ -1,0 +1,15 @@
+export { default as IconHome } from "./IconHome";
+export { default as IconPatients } from "./IconPatients";
+export { default as IconSchedule } from "./IconSchedule";
+export { default as IconMessage } from "./IconMessage";
+export { default as IconTransactions } from "./IconTransactions";
+export { default as IconArrowUp } from "./IconArrowUp";
+export { default as IconSettings } from "./IconSettings";
+export { default as IconDotsMenu } from "./IconDotsMenu";
+export { default as IconSearch } from "./IconSearch";
+export { default as IconDownload } from "./IconDownload";
+export { default as IconChevronDown } from "./IconChevronDown";
+export { default as IconCalendar } from "./IconCalendar";
+export { default as IconFemale } from "./IconFemale";
+export { default as IconPhone } from "./IconPhone";
+export { default as IconInsurance } from "./IconInsurance";
