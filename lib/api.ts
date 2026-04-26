@@ -1,4 +1,5 @@
-import { Patient } from "./types";
+import type { Patient } from "./types";
+import { SELECTED_PATIENT } from "./utils";
 
 const API_URL = "https://fedskillstest.coalitiontechnologies.workers.dev";
 
@@ -16,9 +17,7 @@ function buildAuthHeader(): string {
 
 export async function getPatients(): Promise<Patient[]> {
   const res = await fetch(API_URL, {
-    headers: {
-      Authorization: buildAuthHeader(),
-    },
+    headers: { Authorization: buildAuthHeader() },
     cache: "no-store",
   });
 
@@ -29,13 +28,13 @@ export async function getPatients(): Promise<Patient[]> {
   return res.json();
 }
 
+export function findSelectedPatient(patients: Patient[]): Patient {
+  const patient = patients.find((p) => p.name === SELECTED_PATIENT);
+  if (!patient) throw new Error(`${SELECTED_PATIENT} not found in API response`);
+  return patient;
+}
+
 export async function getJessicaTaylor(): Promise<Patient> {
   const patients = await getPatients();
-  const jessica = patients.find((p) => p.name === "Jessica Taylor");
-
-  if (!jessica) {
-    throw new Error("Jessica Taylor not found in API response");
-  }
-
-  return jessica;
+  return findSelectedPatient(patients);
 }

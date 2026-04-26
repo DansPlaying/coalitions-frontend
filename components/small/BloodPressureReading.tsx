@@ -1,9 +1,10 @@
+import type { VitalLevel } from "@/lib/types";
 import LevelsLabel from "@/components/LevelsLabel";
 
 interface Props {
   label: string;
   value: number;
-  levels: string;
+  levels: VitalLevel;
   color: string;
 }
 

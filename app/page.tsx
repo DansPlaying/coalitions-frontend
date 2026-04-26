@@ -17,13 +17,13 @@ export default async function Home() {
       <TopNav />
 
       <div className="flex gap-5 flex-1 overflow-hidden">
-        <PatientList patients={allPatients} />
+        <PatientList patients={allPatients} selectedName="Jessica Taylor" />
 
         <main className="flex-1 flex flex-col gap-5 min-w-0 pb-4 overflow-hidden">
-          <div className="flex-[3] min-h-0 overflow-y-auto">
+          <div className="flex-3 min-h-0 overflow-y-auto">
             <DiagnosisHistory history={jessica.diagnosis_history} />
           </div>
-          <div className="flex-[2] min-h-0 flex flex-col">
+          <div className="flex-2 min-h-0 flex flex-col">
             <DiagnosticList items={jessica.diagnostic_list} />
           </div>
         </main>

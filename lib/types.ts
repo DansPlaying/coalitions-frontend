@@ -1,6 +1,8 @@
+export type VitalLevel = "Higher than Average" | "Lower than Average" | "Normal";
+
 export interface VitalReading {
   value: number;
-  levels: string;
+  levels: VitalLevel;
 }
 
 export interface BloodPressureEntry {

@@ -26,7 +26,7 @@ export default function DiagnosticList({ items }: Props) {
           <tbody>
             {items.map((item, i) => (
               <tr
-                key={i}
+                key={item.name}
                 className={i < items.length - 1 ? "border-b border-[#E8E9EB]" : ""}
               >
                 <td className="px-4 py-3 font-medium text-primary">{item.name}</td>

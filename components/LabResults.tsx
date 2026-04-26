@@ -11,7 +11,7 @@ export default function LabResults({ results }: Props) {
       <ul>
         {results.map((result, i) => (
           <li
-            key={i}
+            key={result}
             className={`flex items-center justify-between py-3 ${i < results.length - 1 ? "border-b border-[#E8E9EB]" : ""}`}
           >
             <span className="text-sm text-primary">{result}</span>

@@ -2,7 +2,12 @@ import { Patient } from "@/lib/types";
 import Image from "next/image";
 import { IconSearch, IconDotsMenu } from "@/components/icons";
 
-export default function PatientList({ patients }: { patients: Patient[] }) {
+interface Props {
+  patients: Patient[];
+  selectedName: string;
+}
+
+export default function PatientList({ patients, selectedName }: Props) {
   return (
     <aside className="w-65 shrink-0 bg-white rounded-2xl overflow-hidden flex flex-col h-full">
       <div className="flex items-center justify-between px-5 pt-5 pb-4">
@@ -14,7 +19,7 @@ export default function PatientList({ patients }: { patients: Patient[] }) {
 
       <ul className="overflow-y-auto flex-1">
         {patients.map((patient) => {
-          const isSelected = patient.name === "Jessica Taylor";
+          const isSelected = patient.name === selectedName;
           return (
             <li
               key={patient.name}
