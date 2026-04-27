@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  --breakpoint-wide: 1245px;
   --color-primary:      #072635;
   --color-secondary:    #707070;
   --color-muted:        #878787;

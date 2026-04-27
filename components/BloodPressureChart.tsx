@@ -98,8 +98,9 @@ export default function BloodPressureChart({ history }: Props) {
   );
 
   return (
-    <div className="bg-[#F4F0FF] rounded-2xl p-5 flex flex-col md:flex-row gap-4 md:gap-6">
-      <div className="flex-1 min-w-0 flex flex-col">
+    <div className="bg-[#F4F0FF] rounded-2xl p-5 flex flex-wrap gap-5">
+      {/* Chart — grows freely but never shrinks below 260px; readings wrap below when needed */}
+      <div className="flex-1 min-w-65 flex flex-col">
         <div className="flex justify-between mb-4">
           <h3 className="text-base font-bold text-primary">Blood Pressure</h3>
           <span className="flex items-center gap-1 text-sm text-secondary cursor-default">
@@ -112,22 +113,21 @@ export default function BloodPressureChart({ history }: Props) {
         </div>
       </div>
 
-      <div className="md:w-44 shrink-0">
-        <div className="flex flex-row md:flex-col gap-5">
-          <BloodPressureReading
-            label="Systolic"
-            value={latest.blood_pressure.systolic.value}
-            levels={latest.blood_pressure.systolic.levels}
-            color={SYSTOLIC_COLOR}
-          />
-          <div className="border-l md:border-l-0 md:border-t border-purple-light self-stretch md:self-auto" />
-          <BloodPressureReading
-            label="Diastolic"
-            value={latest.blood_pressure.diastolic.value}
-            levels={latest.blood_pressure.diastolic.levels}
-            color={DIASTOLIC_COLOR}
-          />
-        </div>
+      {/* Readings — always stacked vertically, fixed width */}
+      <div className="w-44 shrink-0 flex flex-col gap-5">
+        <BloodPressureReading
+          label="Systolic"
+          value={latest.blood_pressure.systolic.value}
+          levels={latest.blood_pressure.systolic.levels}
+          color={SYSTOLIC_COLOR}
+        />
+        <div className="border-t border-purple-light" />
+        <BloodPressureReading
+          label="Diastolic"
+          value={latest.blood_pressure.diastolic.value}
+          levels={latest.blood_pressure.diastolic.levels}
+          color={DIASTOLIC_COLOR}
+        />
       </div>
     </div>
   );

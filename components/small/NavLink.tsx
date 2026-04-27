@@ -12,7 +12,7 @@ export default function NavLink({ icon, label, active = false }: Props) {
       }`}
     >
       {icon}
-      <span className="hidden md:inline">{label}</span>
+      <span className="hidden xl:inline">{label}</span>
     </span>
   );
 }

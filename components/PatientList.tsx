@@ -9,7 +9,7 @@ interface Props {
 
 export default function PatientList({ patients, selectedName }: Props) {
   return (
-    <aside className="w-91.75 shrink-0 bg-white rounded-2xl overflow-hidden flex flex-col h-full">
+    <aside className="w-75 2xl:w-91.75 shrink-0 bg-white rounded-2xl overflow-hidden flex flex-col h-full">
       <div className="flex items-center justify-between px-5 pt-5 pb-4">
         <h2 className="text-lg font-extrabold text-primary">Patients</h2>
         <button
