@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Patient } from "@/lib/types";
 import { formatDOB } from "@/lib/utils";
 import Image from "next/image";
@@ -11,11 +12,14 @@ import InfoRow from "@/components/small/InfoRow";
 
 interface Props {
   patient: Patient;
+  action?: ReactNode;
 }
 
-export default function PatientProfile({ patient }: Props) {
+export default function PatientProfile({ patient, action }: Props) {
   return (
     <div className="bg-white rounded-2xl p-6 flex flex-col items-center gap-4">
+      {action && <div className="w-full">{action}</div>}
+
       <Image
         src={patient.profile_picture}
         alt={patient.name}
@@ -25,9 +29,10 @@ export default function PatientProfile({ patient }: Props) {
         loading="eager"
         className="rounded-full object-cover w-36 h-36"
       />
-      <div className="text-center">
-        <h2 className="text-2xl font-extrabold text-primary">{patient.name}</h2>
-      </div>
+
+      <h2 className="text-2xl font-extrabold text-primary text-center">
+        {patient.name}
+      </h2>
 
       <div className="w-full space-y-1">
         <InfoRow

@@ -9,10 +9,13 @@ interface Props {
 
 export default function PatientList({ patients, selectedName }: Props) {
   return (
-    <aside className="w-65 shrink-0 bg-white rounded-2xl overflow-hidden flex flex-col h-full">
+    <aside className="w-91.75 shrink-0 bg-white rounded-2xl overflow-hidden flex flex-col h-full">
       <div className="flex items-center justify-between px-5 pt-5 pb-4">
         <h2 className="text-lg font-extrabold text-primary">Patients</h2>
-        <button className="text-secondary hover:text-primary transition-colors" aria-label="Search patients">
+        <button
+          className="text-secondary hover:text-primary transition-colors"
+          aria-label="Search patients"
+        >
           <IconSearch />
         </button>
       </div>
@@ -36,10 +39,17 @@ export default function PatientList({ patients, selectedName }: Props) {
                 unoptimized
               />
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-bold text-primary truncate">{patient.name}</p>
-                <p className="text-xs text-secondary">{patient.gender}, {patient.age}</p>
+                <p className="text-sm font-bold text-primary truncate">
+                  {patient.name}
+                </p>
+                <p className="text-xs text-secondary">
+                  {patient.gender}, {patient.age}
+                </p>
               </div>
-              <button className="text-primary shrink-0" aria-label="More options">
+              <button
+                className="text-primary rotate-90 shrink-0"
+                aria-label="More options"
+              >
                 <IconDotsMenu />
               </button>
             </li>

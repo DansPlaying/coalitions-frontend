@@ -17,7 +17,7 @@ export default function DiagnosticList({ items }: Props) {
               <th className="text-left font-semibold px-4 py-3 rounded-l-full">
                 Problem / Diagnosis
               </th>
-              <th className="text-left font-semibold px-4 py-3">Description</th>
+              <th className="hidden sm:table-cell text-left font-semibold px-4 py-3">Description</th>
               <th className="text-left font-semibold px-4 py-3 rounded-r-full">
                 Status
               </th>
@@ -30,7 +30,7 @@ export default function DiagnosticList({ items }: Props) {
                 className={i < items.length - 1 ? "border-b border-[#E8E9EB]" : ""}
               >
                 <td className="px-4 py-3 font-medium text-primary">{item.name}</td>
-                <td className="px-4 py-3 text-primary">{item.description}</td>
+                <td className="hidden sm:table-cell px-4 py-3 text-primary">{item.description}</td>
                 <td className="px-4 py-3 text-primary">{item.status}</td>
               </tr>
             ))}

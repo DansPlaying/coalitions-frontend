@@ -18,7 +18,7 @@ export default function DiagnosisHistory({
 
       <BloodPressureChart history={history} />
 
-      <div className="flex gap-4 mt-5">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
         <VitalCard
           label="Respiratory Rate"
           value={`${latest.respiratory_rate.value} bpm`}
